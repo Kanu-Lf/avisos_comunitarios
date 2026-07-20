@@ -1,0 +1,16 @@
+.mensaje-error {
+  font-size: 0.85rem;
+  margin: 4px 16px;
+}
+
+.seccion-foto {
+  margin-top: 24px;
+  text-align: center;
+
+  .preview-foto {
+    margin-top: 12px;
+    max-height: 220px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+}

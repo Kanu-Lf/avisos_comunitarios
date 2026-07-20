@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Aviso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Formulario reactivo: se enlaza con [formGroup] y cada campo con formControlName -->
+  <form [formGroup]="avisoForm">
+
+    <ion-item>
+      <ion-label position="stacked">Título</ion-label>
+      <ion-input formControlName="titulo" placeholder="Ej: Perro perdido en Plaza de Armas"></ion-input>
+    </ion-item>
+
+    <!--
+      Mensaje de validación del título. Se muestra solo si el campo fue
+      tocado (touched) y es inválido, para no molestar al usuario apenas
+      abre el formulario. Se usa *ngIf, como pide la pauta.
+    -->
+    <ion-text color="danger" *ngIf="titulo?.touched && titulo?.invalid">
+      <p class="mensaje-error" *ngIf="titulo?.errors?.['required']">El título es obligatorio.</p>
+      <p class="mensaje-error" *ngIf="titulo?.errors?.['minlength']">El título debe tener al menos 5 caracteres.</p>
+    </ion-text>
+
+    <ion-item>
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea formControlName="descripcion" rows="4"
+        placeholder="Describa la situación con el mayor detalle posible"></ion-textarea>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="descripcion?.touched && descripcion?.invalid">
+      <p class="mensaje-error" *ngIf="descripcion?.errors?.['required']">La descripción es obligatoria.</p>
+      <p class="mensaje-error" *ngIf="descripcion?.errors?.['minlength']">La descripción debe tener al menos 20 caracteres.</p>
+    </ion-text>
+
+    <!-- Sección de captura de fotografía usando el plugin Camera de Capacitor -->
+    <div class="seccion-foto">
+      <ion-button expand="block" fill="outline" (click)="tomarFoto()">
+        <ion-icon slot="start" name="camera-outline"></ion-icon>
+        Tomar fotografía
+      </ion-button>
+
+      <ion-img *ngIf="fotoCapturada" [src]="fotoCapturada" class="preview-foto"></ion-img>
+    </div>
+
+    <ion-button expand="block" class="ion-margin-top" (click)="publicarAviso()">
+      Publicar Aviso
+    </ion-button>
+
+  </form>
+
+</ion-content>

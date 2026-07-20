@@ -1,0 +1,30 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Avisos de la Comunidad</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Avisos de la Comunidad</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!--
+    Se delega toda la presentación del listado al componente reutilizable
+    app-aviso-list. Esta página solo le entrega los datos (Input) y
+    escucha el evento de borrado (Output).
+  -->
+  <app-aviso-list
+    [avisos]="avisos"
+    (eliminar)="onEliminarAviso($event)">
+  </app-aviso-list>
+
+  <!-- Botón flotante para ir a crear un nuevo aviso -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/crear-aviso">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

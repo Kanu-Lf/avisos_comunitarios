@@ -1,0 +1,40 @@
+.aviso-card {
+  /*
+    El margen ahora lo controla el "gap" del grid contenedor
+    (aviso-list.component.scss), así que aquí se deja en 0 para que
+    las tarjetas queden perfectamente alineadas en el mosaico.
+  */
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  /*
+    ion-img es un componente que internamente renderiza su propio
+    <img>; para controlar su tamaño en un mosaico es necesario fijar
+    una ALTURA concreta (no max-height) y usar object-fit: cover para
+    que la foto se recorte proporcionalmente en vez de deformarse o
+    estirar toda la tarjeta.
+  */
+  ion-img {
+    width: 100%;
+    height: 160px;
+
+    &::part(image) {
+      object-fit: cover;
+      height: 100%;
+      width: 100%;
+    }
+  }
+
+  ion-list {
+    flex: 1;
+
+    ion-label {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+}

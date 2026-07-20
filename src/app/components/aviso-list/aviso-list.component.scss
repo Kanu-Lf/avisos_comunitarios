@@ -1,0 +1,14 @@
+.sin-avisos {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+/*
+  ion-col ya trae su propio padding interno (variable --ion-grid-column-padding),
+  que actúa como el "gap" entre tarjetas del mosaico. Aquí solo nos
+  pero vamos a asegurar de que cada columna estire su contenido a la misma altura,
+  para que todas las tarjetas del mosaico queden parejas visualmente.
+*/
+ion-col {
+  display: flex;
+}
